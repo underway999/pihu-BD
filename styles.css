@@ -1,0 +1,65 @@
+
+:root{
+  --bg:#0b0b0f;
+  --fg:#f6f6f7;
+  --muted:#b9b9c0;
+  --rose:#e11d48;
+  --gold:#f5d0a9;
+  --card:#12121a;
+  --glow:0 0 24px rgba(225,29,72,.35);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;scroll-behavior:smooth}
+.section{position:relative;padding:6rem 1.25rem}
+.section.alt{background:linear-gradient(180deg,#0b0b0f 0%, #12121a 100%)}
+.container{max-width:1100px;margin:0 auto}
+.hero{min-height:90vh;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(1200px 600px at 80% -10%, rgba(225,29,72,.08), transparent 60%),
+  radial-gradient(900px 500px at -10% 20%, rgba(245,208,169,.12), transparent 50%);
+  overflow:hidden
+}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 40%, rgba(0,0,0,.6))}
+.hero-content{position:relative;text-align:center}
+.headline{font-family:'Playfair Display',serif;font-weight:800;line-height:1.05;font-size:clamp(2.6rem,5vw,4.6rem);margin:0 0 1rem}
+.pihu{color:var(--gold)}
+.subhead{font-size:1.1rem;color:var(--muted);max-width:700px;margin:0 auto 1.75rem}
+.btn{border:none;padding:.9rem 1.25rem;border-radius:999px;background:linear-gradient(90deg, var(--rose), #a21caf);
+color:white;font-weight:600;letter-spacing:.3px;cursor:pointer;box-shadow:var(--glow);transition:transform .2s ease, filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+
+.title{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.8rem,3vw,2.4rem);margin:0 0 .75rem}
+.note{color:var(--muted);margin:0 0 2rem}
+
+.grid{display:grid;gap:18px;grid-template-columns:repeat(6,1fr)}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);grid-column:span 3;transition:transform .25s ease, box-shadow .25s}
+.card.wide{grid-column:span 6}
+.card.tall{grid-row:span 2}
+.card img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.05) contrast(1.05)}
+.card figcaption{padding:.75rem 1rem;color:#dcdce3;font-size:.95rem;border-top:1px solid rgba(255,255,255,.06)}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+.letter{font-size:1.08rem;line-height:1.8;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);padding:2rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.letter p{margin:0 0 1rem}
+
+.timeline{list-style:none;display:grid;gap:22px;padding:0;margin:2rem 0}
+.timeline li{display:grid;grid-template-columns:20px 1fr;gap:16px;align-items:flex-start}
+.timeline .dot{width:12px;height:12px;border-radius:50%;background:var(--rose);box-shadow:var(--glow);margin-top:.45rem}
+.timeline h3{margin:.1rem 0 .25rem;font-size:1.1rem}
+.timeline p{margin:0;color:var(--muted)}
+
+.final .subrato-wrap{display:flex;gap:18px;align-items:center;justify-content:center;margin-bottom:1rem}
+.name{font-weight:900;letter-spacing:6px;font-size:clamp(2rem,8vw,4rem);background:linear-gradient(90deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;
+text-shadow:0 0 0 rgba(0,0,0,0);filter:drop-shadow(0 8px 25px rgba(245,208,169,.18));animation:glow 2.5s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 8px 25px rgba(245,208,169,.18))}50%{filter:drop-shadow(0 10px 45px rgba(225,29,72,.35))}}
+.hearts::before,.hearts::after{content:"♥";font-size:clamp(1.4rem,3vw,2rem);color:#ff7aa2;opacity:.9}
+.wish{font-family:'Playfair Display',serif;font-weight:700;text-align:center;margin:.25rem 0 .5rem}
+.closing{color:var(--muted);text-align:center;margin-bottom:1.5rem}
+.center{text-align:center}
+.footer{padding:1.25rem 1rem;border-top:1px solid rgba(255,255,255,.06);color:#a8a8b3}
+
+.reveal{opacity:0;transform:translateY(18px);transition:all .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* falling petals container */
+#petals{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:0}
+.section, .footer{position:relative;z-index:1}
